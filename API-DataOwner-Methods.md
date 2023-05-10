@@ -29,14 +29,6 @@ response = requests.post('http://127.0.0.1:8888/dataOwner/handshake',
     json = input)
 ```
 
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Handshake completed"
-```
 
 ## POST /dataOwner/cipher
 
@@ -81,13 +73,4 @@ import requests
 
     response = requests.post('http://127.0.0.1:8888/dataOwner/cipher',
         json = input)
-```
-
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Cipher completed"
 ```

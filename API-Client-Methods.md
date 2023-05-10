@@ -35,14 +35,6 @@ response = requests.post('http://127.0.0.1:8888/client/handshake',
     json = input)
 ```
 
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Handshake completed"
-```
 
 ##    
 
@@ -79,14 +71,6 @@ response = requests.post('http://127.0.0.1:8888/client/generateKey',
     json = input)
 ```
 
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Key generated"
-```
 
 ## POST /client/accessData
 
@@ -124,11 +108,3 @@ response = requests.post('http://127.0.0.1:8888/client/accessData',
     json = input)
 ```
 
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Data accessed"
-```
