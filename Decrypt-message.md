@@ -1,6 +1,6 @@
-1. [Handshake](#handshake)
-2. [Generate Keys](#generate-keys)
-3. [Access Data](#access-data)
+- [Handshake](#handshake)
+- [Generate Keys](#generate-keys)
+- [Access Data](#access-data)
 
 This section describes the methods that allow you to interact with the SKM Server, allowing you to make a handshake with the actors, generate a key and have access to encrypted messages.
 ### Handshake
@@ -11,8 +11,9 @@ Also this time a handshaking is necessary, therefore it is necessary to indicate
     import requests 
 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
-    message_id = '13846106420650213324' 
-    reader_address = 'N2C374IRX7HEX2YEQWJBTRSVRHRUV4ZSF76S54WV4COTHRUNYRCI47R3WU'
+    message_id = '123' 
+    reader_address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045
+'
 
     input = {'process_id' : process_instance_id,
         'message_id': message_id,
@@ -32,7 +33,7 @@ At this point using the same dictionary of the previous step it is possible to g
 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     message_id = '456'
-    reader_address = 'N2C374IRX7HEX2YEQWJBTRSVRHRUV4ZSF76S54WV4COTHRUNYRCI47R3WU'
+    reader_address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
 
     input = {'process_id' : process_instance_id,
         'message_id': message_id,
@@ -53,7 +54,7 @@ By adding the value of the slice id corresponding to the portion of the message 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     slice_id = '123'
     message_id = '456'
-    reader_address = 'N2C374IRX7HEX2YEQWJBTRSVRHRUV4ZSF76S54WV4COTHRUNYRCI47R3WU'
+    reader_address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
 
     input = {'process_id' : process_instance_id,
         'slice_id' : slice_id,

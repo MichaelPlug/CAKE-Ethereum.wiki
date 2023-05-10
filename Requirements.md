@@ -100,7 +100,7 @@ Append to the list of constants the address of the deployed smart contract:
 ```python
 SERVER_SNI_HOSTNAME = 'LaSapienza'
 
-SMART_CONTRACT_CAKE_ETH="0x7dA738E1415a43AC7A22fA26C34b6d0d65638034"
+SMART_CONTRACT_CAKE_ETH="0x00000000219ab540356cBB839Cbe05303d7705Fa"
 ```
 
 After that, using Metamask or another provider, generate the necessary Ethereum addresses and save their public and private keys in the file. Pay attention to the formatting, the constants associated with the process actors will be in the form 'PRIVATEKEY_NAME' and 'ADDRESS_NAME', vice versa for the Certifier, the SKM and the SDM they will be 'NAME_PRIVATEKEY' AND 'NAME_ADDRESS'.

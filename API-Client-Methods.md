@@ -69,7 +69,7 @@ import requests
 
 process_instance_id = 314159265 #Process id generated after the attribute certification
 message_id = '13846106420650213324'
-reader_address = 'N2C374IRX7HEX2YEQWJBTRSVRHRUV4ZSF76S54WV4COTHRUNYRCI47R3WU'
+reader_address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
 
 input = {'process_id' : process_instance_id,
     'message_id': message_id,
@@ -113,7 +113,7 @@ import requests
 process_instance_id = 314159265 #Process id generated after the attribute certification
 slice_id = '13846106420650213324'
 message_id = '14845106402133206524'
-reader_address = 'N2C374IRX7HEX2YEQWJBTRSVRHRUV4ZSF76S54WV4COTHRUNYRCI47R3WU'
+reader_address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
 
 input = {'process_id' : process_instance_id,
     'slice_id' : slice_id,
