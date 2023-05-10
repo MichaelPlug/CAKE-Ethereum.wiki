@@ -29,7 +29,7 @@ dict_users = {
     supplier2_address: [str(process_instance_id), 'SUPPLIER', 'MECHANICS']
 }
 ```
-Next, opening 'architecture' directory with you terminal an using the `sh initialize.sh` command you can initialize CAKE.This command creates the necessary databases, resetting the ones already initialized if present, deploys the applications on the Ethereum network. In the end, it read the actors' keys and SKM's keys, and store the defined attributes in the past step on the blockchain. 
+Next, opening 'architecture' directory with you terminal and using the `sh initialize.sh` command you can initialize CAKE. This command creates the necessary databases, resetting the ones already initialized if present and it read the actors' keys and SKM's keys, and store the defined attributes in the past step on the blockchain. 
 
 ### Message ciphering
 Firstly, run the SDM server with `python3 sdm_server.py`. To cipher a message and store it on the blockchain, open the 'data_owner.py' file. Modify the file 'data.json' with the data you want to cipher. Then, modify the access policy and the entries that you need to cipher with a particular policy.

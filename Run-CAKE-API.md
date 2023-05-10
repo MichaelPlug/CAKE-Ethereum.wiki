@@ -9,7 +9,7 @@ CAKE also has an API to manage its interaction, this section describes its struc
 To use the api you need to install flask, open the terminal and run `pip install flask`.
 
 ### Initialization
-The database resetting and the deployment of the contract cannot be done using the API, you have to open your terminal and run in 'CAKE-Ethereum/architecture' `sh resetDB.sh` and `sh deploy.sh`.
+The database resetting cannot be done using the API, you have to open your terminal and run in 'CAKE-Ethereum/architecture' `sh resetDB.sh`.
 
 ### Run API
 At this point is possible to lunch the API, running `python3 API/api.py`.
