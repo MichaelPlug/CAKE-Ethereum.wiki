@@ -88,7 +88,14 @@ contract on chain.
 
 ### Set environment
 After deploying the contracts it is necessary to create the private and public keys necessary for the process in the .`env` file. Then, create a file named `.env` in the folder '\CAKE-Ethereum'.
-Open the file with an editor and compile it saving the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Organization Name' used in the previous step.
+Open the file with an editor and compile it saving the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Organization Name' used in the previous step. Append the variables 'SDM_PORT' and 'SKM_PORT' assigning them respectively the numbers of the ports that you want to assign to the SDM and SKM servers. In this example we will use the ports 5050 and 5051.
+
+```python
+SERVER_SNI_HOSTNAME = 'LaSapienza'
+SDM_PORT = 5050
+SKM_PORT = 5051
+```
+
 
 ```python
 
