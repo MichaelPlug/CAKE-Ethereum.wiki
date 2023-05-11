@@ -1,6 +1,6 @@
-- [Handshake](#handshake)
-- [Generate Keys](#generate-keys)
-- [Access Data](#access-data)
+1. [Handshake](#handshake)
+2. [Generate Keys](#generate-keys)
+3. [Access Data](#access-data)
 
 This section describes the methods that allow you to interact with the SKM Server, allowing you to make a handshake with the actors, generate a key and have access to encrypted messages.
 ### Handshake
