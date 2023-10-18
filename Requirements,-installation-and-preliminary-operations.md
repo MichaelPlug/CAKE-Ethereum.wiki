@@ -63,7 +63,7 @@ Open the project, and create a new directory named Keys in the folder '\CAKE-Eth
 openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt 
 ```
 
-Fill in the requested data on the terminal, keep note of the data entered because they will have to be confirmed later during the installation, in particular the Organization Name will still have to be used.
+Fill in the requested data on the terminal, keep note of the data entered because they will have to be confirmed later during the installation, in particular the __Common Name__ will still have to be used.
 
 Then, run the following command and fill in the required data like before:
 
@@ -74,26 +74,27 @@ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out
 ### Contracts deployment
 
 The first thing to do is to deploy the smart contract on the blockchain. 
-To do that, create a [Metamask](https://metamask.io/) wallet and fund an account with some Eth in the Goerli testnet 
-with a [Goerli faucet](https://goerlifaucet.com/). Then create an account on [Infura](https://www.infura.io/) 
-and obtain a key for the Goerli testnet.
+To do that, create a [Metamask](https://metamask.io/) wallet and fund an account with some Eth in the Sepolia testnet 
+with a [Sepolia faucet](https://sepoliafaucet.com/). Then create an account on [Infura](https://www.infura.io/) 
+and obtain a key for the Sepolia testnet.
 
 Enter the 'blockchain' folder and create a '.env' file. Put two constants in there:
 1. 'MNEMONIC'=the secret words of the Metamask wallet
 2. 'PROJECT_ID'=the project ID obtained from Infura
 
 After doing this, open a terminal and run `truffle init`. Copy the folders 'contracts' and 'migrations' from the repo
-and also the 'truffle-config.js' file. Then run `truffle migrate --network goerli` and wait for the deployment of the 
+and also the 'truffle-config.js' file. Then run `truffle migrate --network sepolia` and wait for the deployment of the 
 contract on chain.
 
 ### Set environment
 After deploying the contracts it is necessary to create the private and public keys necessary for the process in the .`env` file. Then, create a file named `.env` in the folder '\CAKE-Ethereum'.
-Open the file with an editor and compile it saving the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Organization Name' used in the previous step. Append the variables 'SDM_PORT' and 'SKM_PORT' assigning them respectively the numbers of the ports that you want to assign to the SDM and SKM servers. In this example we will use the ports 5050 and 5051.
+Open the file with an editor and compile it saving the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Common Name' used in the previous step. Append the variables 'SDM_PORT' and 'SKM_PORT' assigning them respectively the numbers of the ports that you want to assign to the SDM and SKM servers. In this example we will use the ports 5050 and 5051. Assign to the variable 'HEADER' the value 64.
 
 ```python
 SERVER_SNI_HOSTNAME = 'LaSapienza'
 SDM_PORT = 5050
 SKM_PORT = 5051
+HEADER = 64
 ```
 
 
@@ -133,4 +134,4 @@ CERTIFIER_PRIVATEKEY="b52dcaf6c9d81debe964d4e2f0e8d35348b5a990dd8f9ec5c39f4ddb01
 CERTIFIER_ADDRESS="0x868daB0b8E21EC0a48b726A1ccf25826c78C6d7F"
 ```
 
-At the end of this operation it will be necessary to assign each address of GoerliETH, through the dispenser used previously or of the transactions.
+At the end of this operation it will be necessary to assign each address of SepoliaETH, through the dispenser used previously or of the transactions.
