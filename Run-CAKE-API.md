@@ -13,12 +13,12 @@ Open the terminal and run `pip install flask`.
 The database resetting cannot be done using the API, you have to open your terminal and run in 'CAKE-Ethereum/architecture' `sh resetDB.sh`.
 
 ### Run API
-At this point is possible to lunch the API, running `python3 API/api.py`.
+At this point is possible to lunch the API, running `python3 api.py`.
 
 The terminal will show the base path to use to interact the API (in the following example it is 'http://localhost:8888/')
 
 ```
-root@7e473ad21d74:/CAKE-Ethereum/architecture# python3 API/api.py 
+root@7e473ad21d74:/CAKE-Ethereum/architecture# python3 api.py 
  * Serving Flask app 'api' (lazy loading)
  * Environment: production
    WARNING: This is a development server. Do not use it in a production deployment.
