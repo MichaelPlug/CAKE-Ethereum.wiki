@@ -22,6 +22,14 @@ Make an handshake between the client and the SKM Server. It requires the process
 
 ```python
 import requests
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
+
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
 process_instance_id = 314159265 #Process id generated after the attribute certification
 message_id = '13846106420650213324' 
@@ -31,8 +39,8 @@ input = {'process_id' : process_instance_id,
     'message_id': message_id,
     'reader_address' : reader_address}
 
-response = requests.post('http://127.0.0.1:8888/client/handshake',
-    json = input)
+response = requests.post('https://127.0.0.1:8888/client/handshake',
+    json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
 
 
@@ -58,6 +66,14 @@ It also requires that the reader has done a handshake with the SKM server in the
 ```python
 
 import requests
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
+
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
 process_instance_id = 314159265 #Process id generated after the attribute certification
 message_id = '13846106420650213324'
@@ -67,8 +83,8 @@ input = {'process_id' : process_instance_id,
     'message_id': message_id,
     'reader_address' : reader_address}
 
-response = requests.post('http://127.0.0.1:8888/client/generateKey',
-    json = input)
+response = requests.post('https://127.0.0.1:8888/client/generateKey',
+    json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
 
 
@@ -93,6 +109,14 @@ Accessing a portion of information of a message requires the process instance id
 
 ```python
 import requests 
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
+
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
 process_instance_id = 314159265 #Process id generated after the attribute certification
 slice_id = '13846106420650213324'
@@ -104,7 +128,7 @@ input = {'process_id' : process_instance_id,
     'message_id': message_id,
     'reader_address' : reader_address}
 
-response = requests.post('http://127.0.0.1:8888/client/accessData',
-    json = input)
+response = requests.post('https://127.0.0.1:8888/client/accessData',
+    json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
 
