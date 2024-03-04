@@ -9,6 +9,7 @@ Also in this case you need to perform the handshake, therefore it is necessary t
 
 ```python
     import requests 
+    import ssl
     server_cert = '../Keys/api.crt'
     client_cert = '../Keys/client.crt'
     client_key = '../Keys/client.key'
@@ -37,6 +38,7 @@ At this point using the same dictionary of the previous step it is possible to g
 
 ```python
     import requests 
+    import ssl
     server_cert = '../Keys/api.crt'
     client_cert = '../Keys/client.crt'
     client_key = '../Keys/client.key'
