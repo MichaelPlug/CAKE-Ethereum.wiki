@@ -22,13 +22,20 @@ Note that the process instance id is the only value given as input from now on a
 
 ```python
     import requests 
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     
     input = {'process_id' : process_instance_id}
 
-    response = requests.post('http://127.0.0.1:8888/dataOwner/handshake',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/dataOwner/handshake',
+        json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
 
 ### Cipher
@@ -41,7 +48,15 @@ You have to build a dictionary, with the described information associated with t
 - `'message'` : a string generated from reading the json file containing the message to cipher
 
 ```python
-    import requests 
+    import requests
+    import ssl
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     
@@ -62,8 +77,8 @@ You have to build a dictionary, with the described information associated with t
         'policy' : policy, 
         'message': message_to_send}
 
-    response = requests.post('http://127.0.0.1:8888/dataOwner/cipher',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/dataOwner/cipher',
+        json = input,  cert=(client_cert, client_key), verify=server_cert)
 ```
 At the end of this operation it is important to take note of the slice_id and message_id values generated and displayed on the terminal where the sdm server runs.
 
