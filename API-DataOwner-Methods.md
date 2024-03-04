@@ -20,13 +20,21 @@ This method is used to make an handshake between the data owner and the SDM Serv
 
 ```python
 import requests
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
+
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
 process_instance_id = 314159265 
 
 input = {'process_id' : process_instance_id}
 
-response = requests.post('http://127.0.0.1:8888/dataOwner/handshake',
-    json = input)
+response = requests.post('https://127.0.0.1:8888/dataOwner/handshake',
+    json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
 
 
@@ -51,6 +59,14 @@ This method is used to send the ciphered data to the SDM Server. It requires the
 
 ```python
 import requests 
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
+
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     process_instance_id = 314159265 #Process id generated after the attribute certification
     
@@ -71,6 +87,6 @@ import requests
         'policy' : policy, 
         'message': message_to_send}
 
-    response = requests.post('http://127.0.0.1:8888/dataOwner/cipher',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/dataOwner/cipher',
+        json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
