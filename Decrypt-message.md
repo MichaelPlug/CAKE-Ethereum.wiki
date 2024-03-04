@@ -9,6 +9,13 @@ Also in this case you need to perform the handshake, therefore it is necessary t
 
 ```python
     import requests 
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     message_id = '123' 
@@ -19,8 +26,8 @@ Also in this case you need to perform the handshake, therefore it is necessary t
         'message_id': message_id,
         'reader_address' : reader_address}
 
-    response = requests.post('http://127.0.0.1:8888/client/handshake',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/client/handshake',
+        json = input, cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
@@ -30,6 +37,13 @@ At this point using the same dictionary of the previous step it is possible to g
 
 ```python
     import requests 
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     message_id = '456'
@@ -39,8 +53,8 @@ At this point using the same dictionary of the previous step it is possible to g
         'message_id': message_id,
         'reader_address' : reader_address}
 
-    response = requests.post('http://127.0.0.1:8888/client/generateKey',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/client/generateKey',
+        json = input, cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
@@ -50,7 +64,13 @@ By adding the value of the slice id corresponding to the portion of the message 
 
 ```python
     import requests 
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
 
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     slice_id = '123'
     message_id = '456'
@@ -61,8 +81,8 @@ By adding the value of the slice id corresponding to the portion of the message 
         'message_id': message_id,
         'reader_address' : reader_address}
 
-    response = requests.post('http://127.0.0.1:8888/client/accessData',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/client/accessData',
+        json = input, cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
