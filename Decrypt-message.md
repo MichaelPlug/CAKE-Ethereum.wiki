@@ -63,7 +63,8 @@ At this point using the same dictionary of the previous step it is possible to g
 By adding the value of the slice id corresponding to the portion of the message to be decrypted to the previously defined dictionary, it is finally possible to access it.
 
 ```python
-    import requests 
+    import requests
+    import ssl
     server_cert = '../Keys/api.crt'
     client_cert = '../Keys/client.crt'
     client_key = '../Keys/client.key'
