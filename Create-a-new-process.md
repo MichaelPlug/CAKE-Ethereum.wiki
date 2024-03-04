@@ -28,7 +28,7 @@ These two data structures will have to be inserted in a dictionary, with 'actors
 
     input = {'actors': actors, 'roles': roles}
 
-    response = requests.post('http://127.0.0.1:8888/certification', json = input,  cert=(client_cert, client_key), verify=server_cert)
+    response = requests.post('https://127.0.0.1:8888/certification', json = input,  cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
@@ -62,7 +62,7 @@ It is necessary to construct a list with the names of the actors, and then a ins
 
     input = {'actors': actors}
 
-    response = requests.post('http://127.0.0.1:8888/certification/readpublickey',
+    response = requests.post('https://127.0.0.1:8888/certification/readpublickey',
         json = input,  cert=(client_cert, client_key), verify=server_cert)
 
 ```
@@ -83,7 +83,7 @@ This method does not need any input.
 
     context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
     context.load_cert_chain(certfile=client_cert, keyfile=client_key)
-    response = requests.post('http://127.0.0.1:8888/certification/skmpublickey',  cert=(client_cert, client_key), verify=server_cert)
+    response = requests.post('https://127.0.0.1:8888/certification/skmpublickey',  cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
@@ -110,7 +110,7 @@ This dictionary will have to be inserted in a dictionary, with 'roles' as key, a
 
     input = {'roles': roles}
 
-    response = requests.post('http://127.0.0.1:8888/certification/attributecertification',
+    response = requests.post('https://127.0.0.1:8888/certification/attributecertification',
         json = input,  cert=(client_cert, client_key), verify=server_cert)
 
 ```
